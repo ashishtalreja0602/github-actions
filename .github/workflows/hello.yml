@@ -1,0 +1,26 @@
+
+name: ci/cd-pipelines
+
+on:
+  workflow_dispatch:
+
+jobs:
+  code:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Coding step
+        run: echo "This is the coding step"
+
+  build:
+    runs-on: ubuntu-22.04
+    needs: code
+    steps:
+      - name: Build step
+        run: echo "This is the build step"
+
+  deploy:
+    runs-on: ubntu-22.04
+    needs: build
+    steps:
+      - name: Deploy step
+        run: echo "This is the deploy step"
