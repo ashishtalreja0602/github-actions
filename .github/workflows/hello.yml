@@ -19,7 +19,7 @@ jobs:
         run: echo "This is the build step"
 
   deploy:
-    runs-on: ubntu-22.04
+    runs-on: ubuntu-22.04
     needs: build
     steps:
       - name: Deploy step
